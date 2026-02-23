@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ข้อสอบวิชาการพยาบาลมารดาและทารก ชุดที่ 9 (40 ข้อ)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Sarabun', sans-serif;
+            background-color: #fdf2f8; /* Pink background tint */
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .slide-container {
+            width: 100%;
+            max-width: 500px;
+            height: 100%;
+            background: #ffffff;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        @media (min-width: 500px) {
+            .slide-container {
+                height: 95vh;
+                border-radius: 24px;
+                border: 1px solid #fbcfe8; /* Pink border */
+            }
+        }
+        .choice-btn {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .choice-btn:active {
+            transform: scale(0.98);
+        }
+        .correct {
+            background-color: #f0fdf4 !important;
+            border-color: #16a34a !important;
+            color: #14532d !important;
+        }
+        .wrong {
+            background-color: #fef2f2 !important;
+            border-color: #dc2626 !important;
+            color: #7f1d1d !important;
+        }
+        .correct-mark {
+            background-color: #16a34a !important;
+            border-color: #16a34a !important;
+            color: white !important;
+        }
+        .wrong-mark {
+            background-color: #dc2626 !important;
+            border-color: #dc2626 !important;
+            color: white !important;
+        }
+        .custom-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: #fdf2f8;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: #f472b6;
+            border-radius: 3px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb:hover {
+            background: #db2777;
+        }
+        .fade-in {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="slide-container">
+        <!-- Header -->
+        <div id="quiz-header" class="hidden bg-pink-600 px-6 py-4 shadow-md z-20 shrink-0 text-white">
+            <div class="flex justify-between items-center mb-2">
+                <div>
+                    <h1 class="text-xl font-bold text-white">มารดาและทารก</h1>
+                    <div class="flex items-center gap-2 mt-1">
+                        <span class="text-xs text-pink-100 opacity-90">ชุดที่ 9 (40 ข้อ)</span>
+                        <span class="bg-pink-500 text-[10px] px-2 py-0.5 rounded-full border border-pink-400 flex items-center gap-1 text-white">
+                            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            <span id="timer-display">00:00</span>
+                        </span>
+                    </div>
+                </div>
+                <div class="bg-pink-700/50 px-3 py-1 rounded-full text-sm font-bold backdrop-blur-sm border border-pink-500/30 text-white">
+                    <span id="current-q">1</span> / <span id="total-q">40</span>
+                </div>
+            </div>
+            <div class="w-full bg-pink-800/30 h-1.5 rounded-full overflow-hidden">
+                <div id="progress-bar" class="bg-pink-200 h-full transition-all duration-300" style="width: 1%"></div>
+            </div>
+        </div>
+
+        <!-- Main Content Area -->
+        <div class="flex-1 overflow-y-auto custom-scroll p-4 bg-slate-50" id="content-area">
+            
+            <!-- Start Screen -->
+            <div id="start-screen" class="relative h-full flex flex-col items-center justify-center text-center p-6 fade-in">
+                <div class="w-24 h-24 bg-pink-100 rounded-3xl flex items-center justify-center mb-6 shadow-sm border border-pink-200">
+                    <svg class="w-12 h-12 text-pink-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                    </svg>
+                </div>
+                <h2 class="text-xs font-bold text-pink-600 uppercase tracking-[0.2em] mb-2">เตรียมสอบ</h2>
+                <h1 class="text-3xl font-extrabold text-slate-800 mb-4 tracking-tight">การพยาบาล<br><span class="text-pink-600 text-2xl font-bold">มารดาและทารก ชุด 9</span></h1>
+                <p class="text-slate-500 mb-10 leading-relaxed font-light">จำนวน 40 ข้อ<br>พร้อมเฉลยละเอียดและจับเวลา</p>
+                
+                <button onclick="startQuiz()" class="w-full max-w-[280px] py-4 bg-pink-600 text-white font-bold rounded-2xl hover:bg-pink-700 transition-all shadow-xl shadow-pink-100 flex items-center justify-center gap-3 group">
+                    เริ่มทำข้อสอบ
+                    <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                </button>
+
+                <!-- Footer Text -->
+                 <div class="absolute bottom-6 left-0 w-full text-center">
+                    <span class="text-[11px] text-slate-400 font-light">เเบบทดสอบนี้เป็นลิขสิทธิ์ของร้านดอกไม้(เเนวข้อสอบสภาพยาบาล)</span>
+                </div>
+            </div>
+
+            <!-- Result Screen -->
+            <div id="result-screen" class="hidden fade-in py-8">
+                <div class="text-center mb-8">
+                    <div class="inline-flex items-center justify-center w-20 h-20 bg-pink-100 rounded-full mb-4">
+                        <svg class="w-10 h-10 text-pink-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                    <h2 class="text-2xl font-bold text-slate-800">ทำข้อสอบเรียบร้อย!</h2>
+                    <p class="text-slate-500 font-light">สรุปผลคะแนนของคุณ</p>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4 mb-8">
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 text-center shadow-sm">
+                        <span class="block text-3xl font-bold text-pink-600" id="result-score">0 / 40</span>
+                        <span class="text-xs text-slate-400 uppercase tracking-wider font-semibold">คะแนนที่ได้</span>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 text-center shadow-sm">
+                        <span class="block text-3xl font-bold text-slate-600" id="result-time">00:00</span>
+                        <span class="text-xs text-slate-400 uppercase tracking-wider font-semibold">เวลาที่ใช้</span>
+                    </div>
+                </div>
+
+                <div class="bg-pink-50 border border-pink-100 rounded-2xl p-6 mb-8 text-center">
+                    <span class="block text-sm text-pink-800 font-medium mb-1">ร้อยละของคุณ</span>
+                    <span class="text-4xl font-black text-pink-700" id="result-percent">0%</span>
+                </div>
+
+                <div class="space-y-3">
+                    <button onclick="viewReview()" class="w-full py-4 bg-white border border-pink-600 text-pink-600 font-bold rounded-xl hover:bg-pink-50 transition-colors shadow-sm">ตรวจสอบคำตอบ</button>
+                    <button onclick="resetQuiz()" class="w-full py-4 bg-pink-600 text-white font-bold rounded-xl hover:bg-pink-700 transition-all shadow-md shadow-pink-200 font-bold">กลับหน้าแรก</button>
+                </div>
+            </div>
+
+            <!-- Quiz View -->
+            <div id="question-view" class="hidden">
+                <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-200 mb-4 relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-1 h-full bg-pink-500"></div>
+                    <span class="text-pink-600 font-bold text-sm block mb-2 uppercase tracking-wide">คำถาม</span>
+                    <p id="question-text" class="text-lg text-slate-800 font-medium leading-relaxed"></p>
+                </div>
+
+                <div class="space-y-3 mb-6" id="choices-container"></div>
+
+                <div id="explanation-box" class="hidden fade-in bg-slate-100 border border-slate-200 rounded-xl p-5 mb-6 shadow-sm">
+                    <div class="flex items-center gap-2 mb-3 border-b border-slate-200 pb-2">
+                        <div class="bg-slate-200 p-1.5 rounded-lg">
+                            <svg class="w-5 h-5 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        </div>
+                        <span class="font-bold text-slate-700 text-base">เฉลยและเหตุผล</span>
+                    </div>
+                    <div id="explanation-content" class="text-slate-600 text-sm leading-relaxed space-y-2 font-light"></div>
+                </div>
+
+                <!-- Navigation Controls -->
+                <div class="grid grid-cols-2 gap-3 mb-4">
+                    <button id="prev-btn" onclick="prevQuestion()" class="px-4 py-3 rounded-lg border border-slate-300 bg-white text-slate-600 font-medium hover:bg-slate-50 transition-colors flex items-center justify-center gap-2 shadow-sm">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                        ก่อนหน้า
+                    </button>
+                    <button id="next-btn" onclick="nextQuestion()" class="px-4 py-3 rounded-lg bg-pink-600 text-white font-medium hover:bg-pink-700 transition-all flex items-center justify-center gap-2 shadow-md shadow-pink-200 font-bold">
+                        <span id="next-text">ถัดไป</span>
+                        <svg id="next-icon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                    </button>
+                </div>
+
+                 <div class="mb-8">
+                    <select id="jump-select" onchange="jumpToQuestion(this.value)" class="w-full p-2.5 border border-slate-300 rounded-lg text-sm text-slate-600 bg-white shadow-sm outline-none">
+                        <option value="">-- ไปยังข้อที่ --</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                id: 1,
+                text: "ข้อ 1 การประเมินหญิงตั้งครรภ์เกี่ยวกับการรับประทานอาหาร การพักผ่อน ความเครียด สัมพันธภาพกับคนในครอบครัวชุมชน ความเชื่อทางศาสนา เป็นการพยาบาลที่ใช้แนวคิดข้อใด",
+                choices: [
+                    { id: 1, text: "ชุมชนเป็นฐาน" },
+                    { id: 2, text: "หลักฐานเชิงประจักษ์" },
+                    { id: 3, text: "ครอบครัวเป็นศูนย์กลาง" },
+                    { id: 4, text: "การดูแลสุขภาพแบบองค์รวม" }
+                ],
+                correct: 4,
+                explanation: "<strong>ตอบ ข้อ 4</strong> การดูแลสุขภาพแบบองค์รวม<br><br><strong>เหตุผล:</strong> การพยาบาลแบบองค์รวมเป็นการตอบสนองความต้องการของคนทั้งคน ครอบคลุมองค์ประกอบหลัก ที่สำคัญ คือ กาย จิต สังคม จิตวิญญาณ และสิ่งแวดล้อมรอบตัวที่เกี่ยวข้องให้อยู่ในภาวะสมดุล เน้นการมีส่วน ร่วมในการรับผิดชอบดูแลภาวะสุขภาพของตนเองตามศักยภาพ ทั้งนี้เพื่อให้ผู้ใช้บริการมีสุขภาวะ และสามารถ ดำเนินชีวิตในสังคมได้อย่างผาสุก การตั้งครรภ์และการคลอดบุตร ทุกคนในครอบครัวจะมีส่วนช่วย โดยเฉพาะ สามีญาติพี่น้องจะอยู่พร้อมหน้า ผู้คลอดจึงสามารถรู้สึกได้ถึงความอบอุ่น แสดงให้เห็นถึงความเชื่อมโยงองค์ รวมของบุคคลอันส่งผลดีต่อภาวะสุขภาพ"
+            },
+            {
+                id: 2,
+                text: "ข้อ 2 นโยบายของรัฐที่กล่าวว่า “โครงการส่งเสริมสาวไทยแก้มแดง มีลูกเพื่อชาติ ด้วยวิตามินแสนวิเศษ” เป็นบริการที่สอดคล้องกับข้อใด",
+                choices: [
+                    { id: 1, text: "ประเมินและวิเคราะห์ภาวะสุขภาพมารดาและการดูแลขณะตั้งครรภ์" },
+                    { id: 2, text: "การให้การคุมกำเนิดมารดาวัยรุ่นอายุต่ำกว่า 19 ปี โดยไม่เสียค่าใช้จ่าย" },
+                    { id: 3, text: "การส่งเสริมการตั้งครรภ์คุณภาพในหญิงอายุ 20-34 ปี ที่มีความพร้อมและตั้งใจที่จะมีบุตร" },
+                    { id: 4, text: "กิจกรรมเสริมธาตุเหล็กและโฟลิก หรือวิตามิน ให้หญิงอายุต่ำกว่า 20 ปีทุกคน ที่ตั้งใจจะมีบุตร" }
+                ],
+                correct: 3,
+                explanation: "<strong>ตอบ ข้อ 3</strong> การส่งเสริมการตั้งครรภ์คุณภาพในหญิงอายุ 20-34 ปี ที่มีความพร้อมและตั้งใจที่จะมีบุตร<br><br><strong>เหตุผล:</strong> การพัฒนาอนามัยเจริญพันธ์แห่งชาติฉบับที่ 2 (พ.ศ. 2560-2569) รัฐบาลกำหนดให้มีโครงการ “ส่งเสริมสาวไทยแก้มแดง มีลูกเพื่อชาติ ด้วยวิตามินแสนวิเศษ” ซึ่งเน้น 3 เรื่อง คือ <br>1. การเพิ่มจำนวนการเกิด เพื่อทดแทนจำนวนประชากรโดยส่งเสริมการเกิดในหญิงอายุ 20 - 34 ปี ที่มี ความพร้อมและตั้งใจที่จะมีครรภ์ <br>2. การเกิดทุกรายมีความพร้อม มีการวางแผน และได้รับความช่วยเหลือในการมีบุตร <br>3. ทารกเกิดมาอย่างแข็งแรง พร้อมเติบโตอย่างมีคุณภาพ โดยส่งเสริมให้ลูกเกิดรอด แม่ปลอดภัย ได้รับ การดูแลหลังคลอดที่ดีจึงต้องเตรียมความพร้อมการมีบุตรให้มีคุณภาพตั้งแต่ก่อนตั้งครรภ์ โดย กระทรวงสาธารณสุขได้จัดกิจกรรมเสริม ธาตุเหล็กและโฟลิกหรือวิตามินให้หญิงวัยเจริญพันธุ์อายุ 20 - 34 ปี ทุกคนที่พร้อมหรือตั้งใจวางแผนที่จะมีลูก ซึ่งช่วงเวลาทองของการมีลูก คือ ช่วงอายุ 24 - 29 ปี โดยกินสัปดาห์ละ 1 ครั้ง อย่างน้อย 3 เดือน ก่อนการตั้งครรภ์จะช่วยลดภาวะพิการแต่กำเนิดของ ทารกลงได้"
+            },
+            {
+                id: 3,
+                text: "ข้อ 3 หญิงตั้งครรภ์ที่ทารกในครรภ์มีโอกาสเกิดความผิดปกติแต่กำเนิดมากที่สุด คือข้อใด",
+                choices: [
+                    { id: 1, text: "GA 12 wk เป็นพาหะธาลัสซีเมีย" },
+                    { id: 2, text: "GA 22 wk ติดเชื้อซิฟิลิส" },
+                    { id: 3, text: "GA 24 wk ติดเชื้อหัดเยอรมัน" },
+                    { id: 4, text: "GA 26 wk ได้รับการฉายรังสีเอ็กซเรย์" }
+                ],
+                correct: 2,
+                explanation: "<strong>ตอบ ข้อ 2</strong> GA 22 wk ติดเชื้อซิฟิลิส<br><br><strong>เหตุผล:</strong> ความผิดปกติแต่กำเนิดที่มีอิทธิพลจากการติดเชื้อ <br>1. Bacteria ที่เป็น Teratogen เช่น treponema pallidum เป็นเชื้อโรคที่ทำให้เกิดซิฟิลิส เชื้อนี้ สามารถผ่านรกได้อย่างรวดเร็วหลังอายุครรภ์ 20 สัปดาห์ขึ้นไป ถ้าติดเชื้อในระยะนี้ไม่ได้รับการรักษา จะทำให้ทารกในครรภ์ติดเชื้อรุนแรง และทำให้ทารกตายในครรภ์ได้ <br>2. virus เชื้อ Rubella virus ทำให้เป็นโรคหัดเยอรมัน ประมาณร้อยละ 15-20 ที่มารดาติดเชื้อไวรัลใน 3 เดือนแรกของการตั้งครรภ์ มีความพิการตั้งแต่กำเนิด <br>3. การถ่ายทอดความผิดปกติของ gene ขึ้นอยู่กับแบบแผนการถ่ายทอดทางพันธุกรรมที่กำหนดโดยยืน หญิงตั้งครรภ์ที่เป็นพาหนะธาลัสซีเมีย สามีควรได้รับการเจาะเลือดเพื่อวินิจฉัยโรคธาลัสซีเมียและ โอกาสถ่ายทอดทางพันธุกรรม หญิงตั้งครรภ์ที่เป็นพาหะธาลัสซีเมียจะไม่มีอาการแสดง สุขภาพ เหมือนคนทั่วไป อาจซีดเล็กน้อย มีความผิดปกติของเม็ดเลือดที่อาจถ่ายทอดไปยังลูกหลานได้ <br>4. รังสี (Radiation) การได้รับรังสีเมื่ออายุครรภ์ต่ำกว่า 16 สัปดาห์ อาจเป็นสาเหตุทำให้เกิดความ ผิดปกติแต่กำเนิด พบได้ประมาณร้อยละ 1"
+            },
+            {
+                id: 4,
+                text: "ข้อ 4 หญิงตั้งครรภ์ อายุ 36 ปี GA 14 wk มีประวัติทารกตายในครรภ์ Hct 33%, MCV 80 fl, DCIP negative การประเมินเพิ่มเติมที่เหมาะสม คือข้อใด",
+                choices: [
+                    { id: 1, text: "GCT" },
+                    { id: 2, text: "OGTT" },
+                    { id: 3, text: "HbA1c" },
+                    { id: 4, text: "Hb typing" }
+                ],
+                correct: 1,
+                explanation: "<strong>ตอบ ข้อ 1</strong> GCT<br><br><strong>เหตุผล:</strong> เนื่องจากมารดาอายุมากกว่า 36 ปี มีประวัติทารกตายในครรภ์โดยไม่ทราบสาเหตุ ควรได้รับการ ตรวจ GCT เพื่อคัดกรองเบาหวานเบื้องต้น"
+            },
+            {
+                id: 5,
+                text: "ข้อ 5 ปี พ.ศ. 2560 หญิงตั้งครรภ์มาฝากครรภ์ 3,000 ราย คลอด 2,500 ราย เกิดไร้ชีพ 20 ราย ทารกตายหลังคลอดภายใน 7 วัน จำนวน 9 ราย ทารกตายหลัง 7 - 28 วัน จำนวน 6 ราย อัตราตายปริกำเนิด (Perinatal mortality rate) คือข้อใด",
+                choices: [
+                    { id: 1, text: "6" },
+                    { id: 2, text: "6.6" },
+                    { id: 3, text: "10.4" },
+                    { id: 4, text: "11.6" }
+                ],
+                correct: 4,
+                explanation: "<strong>ตอบ ข้อ 4</strong> 11.6<br><br><strong>เหตุผล:</strong> อัตราตายปริกำเนิด = (จำนวนทารกตายคลอด+จำนวนทารกตายหลังคลอดอายุต่ำกว่า 7 วัน) x 1,000 / จำนวนการเกิดทั้งหมดในช่วงเวลาเดียวกัน <br>= (20+9) x 1,000 / 2,500 = 11.6"
+            },
+            {
+                id: 6,
+                text: "ข้อ 6 ชาย-หญิง ที่ควรได้รับการให้คำปรึกษาก่อนสมรสมากที่สุด คือข้อใด",
+                choices: [
+                    { id: 1, text: "ชายอายุ 19 ปี หญิงอายุ 18 ปี ไม่เคยคุมกำเนิด สุขภาพแข็งแรงทั้งคู่" },
+                    { id: 2, text: "ชายอายุ 28 ปี อาชีพรับราชการ หญิงอายุ 19 ปี มีประวัติเป็นโรคภูมิแพ้" },
+                    { id: 3, text: "ชายอายุ 33 ปี หญิงอายุ 25 ปี อาชีพพนักงานโรงงานทอผ้า สุขภาพแข็งแรงทั้งคู่" },
+                    { id: 4, text: "ชายอายุ 39 ปี เป็นโรคเบาหวาน หญิงอายุ 25 ปี สุขภาพแข็งแรง" }
+                ],
+                correct: 1,
+                explanation: "<strong>ตอบ ข้อ 1</strong> ชายอายุ 19 ปี หญิงอายุ 18 ปี ไม่เคยคุมกำเนิด สุขภาพแข็งแรงทั้งคู่<br><br><strong>เหตุผล:</strong> เนื่องจากเป็นการตั้งครรภ์ในวัยรุ่น ทั้งหญิงและชายไม่เคยคุมกำเนิด ซึ่งหลักการให้คำปรึกษาก่อน สมรสในรายนี้ ควรแนะนำเกี่ยวกับการปรับตัวในชีวิตสมรส ให้ความรู้เกี่ยวกับโรคติดต่อทางเพศสัมพันธ์ ให้ ความรู้เกี่ยวกับเพศสภาวะศึกษา และการเจริญพันธุ์"
+            },
+            {
+                id: 7,
+                text: "ข้อ 7 หญิงอายุ 33 ปี เป็นโรคเบาหวาน ต้องฉีดอินซูลินทุกวัน ค่าระดับน้ำตาลอยู่ในช่วง 120-150 mg./dl. มาปรึกษาก่อนสมรส และต้องการมีบุตร ฝ่ายชายอายุ 42 ปี คำแนะนำที่เหมาะสม คือข้อใด",
+                choices: [
+                    { id: 1, text: "มีบุตรได้ โดยต้องควบคุมระดับน้ำตาลตามแผนการรักษา" },
+                    { id: 2, text: "มีบุตรได้ ให้มารับการปรึกษาการใช้เทคโนโลยีช่วยการเจริญพันธุ์" },
+                    { id: 3, text: "ไม่ควรมีบุตร เพราะโรคเบาหวานสามารถถ่ายทอดทางพันธุกรรม" },
+                    { id: 4, text: "ก่อนมีบุตร ต้องควบคุมระดับน้ำตาลให้ได้อยู่ในช่วง 90-110 mg./dl." }
+                ],
+                correct: 1,
+                explanation: "<strong>ตอบ ข้อ 1</strong> มีบุตรได้ โดยต้องควบคุมระดับน้ำตาลตามแผนการรักษา<br><br><strong>เหตุผล:</strong> หญิงตั้งครรภ์ที่เป็นเบาหวานสามารถตั้งครรภ์ได้ แต่ต้องแนะนำให้ฝ่ายหญิงควบคุมระดับน้ำตาลใน ระยะตั้งครรภ์ โดยการบริการให้คำปรึกษาก่อนสมรส จะครอบคลุมถึงการให้คำปรึกษาทางการแพทย์ ได้แก่ chronic medical diseases"
+            },
+            {
+                id: 8,
+                text: "ข้อ 8 ผู้รับบริการ ใส่ห่วงอนามัยมา 2 ปี ขอรับบริการถอดห่วงอนามัย เนื่องจากสามีทำหมันชายเมื่อสัปดาห์ก่อน คำแนะนำที่เหมาะสม คือข้อใด",
+                choices: [
+                    { id: 1, text: "ใส่ห่วงอนามัยต่อจนกว่าสามีจะตรวจไม่พบตัวอสุจิ" },
+                    { id: 2, text: "ใส่ห่วงอนามัยต่อ และมาถอดห่วงอนามัยขณะมีประจำเดือน" },
+                    { id: 3, text: "ถอดห่วงอนามัย และใช้ถุงยางอนามัยต่ออีก 1 เดือน" },
+                    { id: 4, text: "ถอดห่วงอนามัย และรับประทานยาเม็ดคุมกำเนิดต่ออีก 1 เดือน" }
+                ],
+                correct: 1,
+                explanation: "<strong>ตอบ ข้อ 1</strong> ใส่ห่วงอนามัยต่อจนกว่าสามีจะตรวจไม่พบตัวอสุจิ<br><br><strong>เหตุผล:</strong> ผู้รับบริการหลังทำหมันชาย ต้องคุมกำเนิดโดยวิธีชั่วคราว เช่น ถุงยางอนามัย หรือภรรยาต้อง คุมกำเนิดโดยวิธีอื่นๆ ประมาณ 3 เดือน เนื่องจากยังไม่เป็นหมัน หรือจนกว่าจะตรวจไม่พบอสุจิในน้ำเชื้อ"
+            },
+            {
+                id: 9,
+                text: "ข้อ 9 หญิงต้องการคุมกำเนิด มีรอบประจำเดือน 28, 30, 32, 34, 30, 31 วัน โดยประจำเดือนครั้งสุดท้ายวันที่ 3-5 มีนาคม 2561 ระยะไม่ปลอดภัย คือช่วงใด",
+                choices: [
+                    { id: 1, text: "วันที่ 10 - 23 มีนาคม 2561" },
+                    { id: 2, text: "วันที่ 12 - 25 มีนาคม 2561" },
+                    { id: 3, text: "วันที่ 13 - 26 มีนาคม 2561" },
+                    { id: 4, text: "วันที่ 14 - 27 มีนาคม 2561" }
+                ],
+                correct: 2,
+                explanation: "<strong>ตอบ ข้อ 2</strong> วันที่ 12-25 มีนาคม 2561<br><br><strong>เหตุผล:</strong> การคำนวณระยะปลอดภัยโดยการบันทึกประจำเดือนอย่างน้อย 6 เดือน โดยจำนวนรอบประจำเดือน ที่น้อยลบด้วย 18 และ รอบประจำเดือนที่มากลบด้วย 11 <br>28-18 = 10, 34-11 = 23 ดังนั้นระยะที่ไม่ปลอดภัยคือวันที่ 10-23 ของรอบประจำเดือน <br>ครั้งนี้ LMP วันที่ 3 มีนาคม 2561 ดังนั้นระยะไม่ปลอดภัยของเดือนมีนาคม คือวันที่ 12-25 มีนาคม 2561"
+            },
+            {
+                id: 10,
+                text: "ข้อ 10 หญิงหลังคลอด บุตรอายุ 8 เดือน เลี้ยงลูกด้วยนมแม่ ประวัติประจำเดือนมามากครั้งละ 4-7 วัน ตรวจร่างกายพบค่อนข้างซีด น้ำหนัก 40 Kg., ส่วนสูง 153 cms., BP 110/70 mmHg. วิธีคุมกำเนิดที่เหมาะสม คือข้อใด",
+                choices: [
+                    { id: 1, text: "ห่วงอนามัย" },
+                    { id: 2, text: "ยาฉีดคุมกำเนิด" },
+                    { id: 3, text: "ยาเม็ดคุมกำเนิด" },
+                    { id: 4, text: "แผ่นแปะคุมกำเนิด" }
+                ],
+                correct: 2,
+                explanation: "<strong>ตอบ ข้อ 2</strong> ยาฉีดคุมกำเนิด<br><br><strong>เหตุผล:</strong> การใช้ยาฉีดคุมกำเนิดเหมาะสำหรับมารดาหลังคลอดที่เลี้ยงบุตรด้วยนมมารดา เพราะไม่มีผลต่อการ สร้างน้ำนม และช่วยให้ปริมาณประจำเดือนน้อยลง ลดภาวะโลหิตจาง น้ำหนักตัวเพิ่มขึ้น"
+            },
+            {
+                id: 11,
+                text: "ข้อ 11 หญิงวัยรุ่นมาปรึกษา เนื่องจากมีเพศสัมพันธ์กับเพื่อนชาย เมื่อวันที่ 12 กุมภาพันธ์ และกินยาคุมกำเนิดฉุกเฉินชนิด 2 เม็ด หลังกินยาเม็ดแรก 15 นาที มีอาการอาเจียน ให้ประวัติ LMP 1 กุมภาพันธ์ คำแนะนำที่เหมาะสม คือข้อใด",
+                choices: [
+                    { id: 1, text: "กินยาคุมกำเนิดฉุกเฉินเม็ดที่ 2 ทันที" },
+                    { id: 2, text: "ไม่ต้องทำอะไร เพราะเป็นระยะปลอดภัย" },
+                    { id: 3, text: "กินยาคุมกำเนิดฉุกเฉินชุดใหม่ภายใน 72 ชั่วโมง" },
+                    { id: 4, text: "กินยาคุมกำเนิดฉุกเฉินเม็ดที่ 2 โดยห่างจากเม็ดแรก 12 ชั่วโมง" }
+                ],
+                correct: 3,
+                explanation: "<strong>ตอบ ข้อ 3</strong> กินยาคุมกำเนิดฉุกเฉินชุดใหม่ภายใน 72 ชั่วโมง<br><br><strong>เหตุผล:</strong> เนื่องจากมีอาการอาเจียน จึงควรเริ่มกินยาคุมกำเนิดฉุกเฉินใหม่ตั้งแต่เม็ดแรกแนะนำให้กินยา คุมกำเนิดฉุกเฉินเม็ดแรกใหม่ และกินเม็ดที่ 2 โดยห่างจากเม็ดแรก 12 ชั่วโมง"
+            },
+            {
+                id: 12,
+                text: "ข้อ 12 ผู้รับบริการ ฉีดยาคุมกำเนิดมา 2 ปี มาฉีดยาตามนัด วัด BP 160/100 mmHg. ชั่งน้ำหนักได้ 80 Kg. คำแนะนำที่เหมาะสม คือข้อใด",
+                choices: [
+                    { id: 1, text: "ฉีดยาคุมกำเนิดต่อตามนัด" },
+                    { id: 2, text: "เปลี่ยนมาใช้ยาฝังคุมกำเนิด" },
+                    { id: 3, text: "เปลี่ยนมาใช้ยาเม็ดคุมกำเนิด" },
+                    { id: 4, text: "เปลี่ยนมาใช้การใส่ห่วงอนามัย" }
+                ],
+                correct: 4,
+                explanation: "<strong>ตอบ ข้อ 4</strong> เปลี่ยนมาใช้การใส่ห่วงอนามัย<br><br><strong>เหตุผล:</strong> การฉีด DMPA จะพบน้ำหนักตัวเพิ่ม 1-5 กิโลกรัม ใน 1 ปีแรกได้ หากเพิ่มขึ้นเร็วมากควรหยุดใช้/ เปลี่ยนวิธีระหว่างใช้ DMPA ต้องตรวจความดันโลหิตทุกครั้งที่มาฉีดยา หาก BP สูงต้องหยุดยา ดังนั้น ผู้รับบริการรายนี้ ต้องหยุดยา DMPA /และต้องเปลี่ยนวิธี โดยเลือกใช้วิธีที่ไม่มีส่วนประกอบของฮอร์โมน จึง ควรเลือกใช้ IUD ชนิด Inert หรือ Copper IUD"
+            },
+            {
+                id: 13,
+                text: "ข้อ 13 ภรรยาอายุ 34 ปี สามีอายุ 36 ปีแต่งงานมา 4 ปี ยังไม่มีบุตร ภรรยาเคยผ่าตัด Left Salpingectomy เมื่อ 2 ปีก่อน ตรวจพบท่อนำไข่ด้านขวาตีบ สามีสุขภาพปกติ เทคโนโลยีช่วยการเจริญพันธุ์ที่เหมาะสม คือข้อใด",
+                choices: [
+                    { id: 1, text: "Artificial Insemination" },
+                    { id: 2, text: "Zygote Intra-Fallopian transfer" },
+                    { id: 3, text: "Gamete Intra-fallopian transfer" },
+                    { id: 4, text: "In vitro fertilization and embryo transfer" }
+                ],
+                correct: 4,
+                explanation: "<strong>ตอบ ข้อ 4</strong> In vitro fertilization and embryo transfer<br><br><strong>เหตุผล:</strong> ข้อบ่งชี้สำหรับคู่สมรสที่สามารถใช้วิธีการปฏิสนธินอกร่างกาย วิธี IVF-ET ใช้ในกรณีท่อนำไข่ผิดปกติ ทั้งสองข้าง เยื่อบุโพรงมดลูกเจริญผิดที่ และมีความผิดปกติของอสุจิ"
+            },
+            {
+                id: 14,
+                text: "ข้อ 14 คู่สมรส อายุ 30 ปี แต่งงานมา 2 ปี ฝ่ายหญิงทำงานร้านเสริมสวย BMI 25 kg/m2 ฝ่ายชายทำงานต่างจังหวัดกลับบ้านเดือนละครั้ง ไม่เที่ยวกลางคืน ผลการตรวจร่างกายทั้งคู่ปกติ และต้องการมีบุตร คำแนะนำที่เหมาะสม คือข้อใด",
+                choices: [
+                    { id: 1, text: "ให้ฝ่ายหญิงลดน้ำหนัก" },
+                    { id: 2, text: "ให้มีเพศสัมพันธ์ในช่วงไข่ตก" },
+                    { id: 3, text: "ปรึกษาแพทย์เพื่อใช้เทคโนโลยีช่วยการเจริญพันธุ์" },
+                    { id: 4, text: "ปรับแผนการดำเนินชีวิตมีเพศสัมพันธ์ 2 ครั้งต่อสัปดาห์" }
+                ],
+                correct: 2,
+                explanation: "<strong>ตอบ ข้อ 2</strong> ให้มีเพศสัมพันธ์ในช่วงไข่ตก<br><br><strong>เหตุผล:</strong> เนื่องจากฝ่ายชายทำงานต่างจังหวัดกลับบ้านเดือนละครั้ง จึงควรวางแผนให้มีเพศสัมพันธ์ในวันที่คาด ว่าจะมีการตกไข่ จะทำให้เพิ่มอัตราการมีบุตรเพราะอสุจิมีอายุ 48 ชั่วโมง ไข่มีอายุ 24 ชั่วโมง"
+            },
+            {
+                id: 15,
+                text: "ข้อ 15 พัฒนาการของทารกในครรภ์ที่ถูกต้อง คือข้อใด",
+                choices: [
+                    { id: 1, text: "GA 12-14 wk หัวใจเริ่มเต้น" },
+                    { id: 2, text: "GA 16 - 18 wk สามารถกลืนน้ำคร่ำได้" },
+                    { id: 3, text: "GA 20 - 22 wk สามารถเริ่มแยกเพศได้ชัดเจน" },
+                    { id: 4, text: "GA 34 - 36 wk ถุงลมปอดเริ่มทำงาน มีการแลกเปลี่ยนก๊าซ" }
+                ],
+                correct: 2,
+                explanation: "<strong>ตอบ ข้อ 2</strong> GA 16 - 18 wk สามารถกลืนน้ำคร่ำได้<br><br><strong>เหตุผล:</strong> สัปดาห์ที่ 4 - 6 จะมีการสร้างหัวใจ และมีการแบ่งห้องเรียบร้อยแล้ว สัปดาห์ที่ 16 ทารกจะสามารถ กลืนน้ำหล่อทารกได้ และสามารถแยกเพศได้ชัดเจน สัปดาห์ที่ 25 – 28 ระบบหายใจและไหลเวียนเลือด พัฒนามากขึ้น เริ่มมีการแลกเปลี่ยนก๊าซได้"
+            },
+            {
+                id: 16,
+                text: "ข้อ 16 ทารกในครรภ์ที่ได้รับสาร Teratogen แล้วจะเกิดความผิดปกติแบบ Major malformation คือข้อใด",
+                choices: [
+                    { id: 1, text: "Infant เนื่องจากอวัยวะที่สำคัญยังทำหน้าที่ได้ไม่สมบูรณ์" },
+                    { id: 2, text: "Fetal เนื่องจากอวัยวะกำลังเจริญเติบโตและขยายตัวอย่างสมบูรณ์" },
+                    { id: 3, text: "Pre-embryonic เนื่องจากเซลล์ของตัวอ่อนกำลังแบ่งตัวและเจริญเติบโต" },
+                    { id: 4, text: "Embryonic เนื่องจากตัวอ่อนจะมีการพัฒนาอย่างรวดเร็ว และมีการสร้างอวัยวะ" }
+                ],
+                correct: 4,
+                explanation: "<strong>ตอบ ข้อ 4</strong> Embryonic เนื่องจากตัวอ่อนจะมีการพัฒนาอย่างรวดเร็ว และมีการสร้างอวัยวะ<br><br><strong>เหตุผล:</strong> Embryonic stage คือระยะ 2 - 8 สัปดาห์ เป็นช่วงการสร้างระบบอวัยวะสำคัญๆ ทั้งภายในและ ภายนอก เรียกว่า organogenesis ซึ่งถือว่าเป็นระยะวิกฤต (critical period) ถ้าตัวอ่อนสัมผัสกับสาร teratogens ในช่วงนี้จะทำให้เกิด major malformation เช่น แขนขา กุด ปากแหว่ง เพดานโหว่ ความ ผิดปกติของหัวใจ โดยขึ้นอยู่กับว่าหญิงตั้งครรภ์ได้รับยาในช่วงของการสร้างอวัยวะใด"
+            },
+            {
+                id: 17,
+                text: "ข้อ 17 หญิงตั้งครรภ์ที่มีปัจจัยเสี่ยงต่อการเกิดทารกพิการแต่กำเนิดมากที่สุด คือข้อใด",
+                choices: [
+                    { id: 1, text: "ทำงานในโรงงานทอผ้า" },
+                    { id: 2, text: "ดื่มไวน์ผลไม้วันละ 1 แก้ว" },
+                    { id: 3, text: "สามีสูบบุหรี่ในบ้านวันละ 1 ซอง" },
+                    { id: 4, text: "รับประทานวิตามิน ซี วันละ 1 เม็ด" }
+                ],
+                correct: 3,
+                explanation: "<strong>ตอบ ข้อ 3</strong> สามีสูบบุหรี่ในบ้านวันละ 1 ซอง<br><br><strong>เหตุผล:</strong> บุหรี่จะเป็นสาเหตุให้เกิดการเจริญเติบโตช้าของทารกในครรภ์ โดยสูบบุหรี่มากกว่า 20 มวนต่อวัน จะ มีผลทำให้เกิดการคลอดก่อนกำหนดเป็น 2 เท่า ในกรณีนี้ถือว่าเป็น secondary smoking :ซึ่งเป็นอันตราย มากกว่าการสูบด้วยตนเอง"
+            },
+            {
+                id: 18,
+                text: "ข้อ 18 การเปลี่ยนแปลงสรีระของหญิงตั้งครรภ์ ที่เกิดจากอิทธิพลของฮอร์โมน Estrogen คือข้อใด",
+                choices: [
+                    { id: 1, text: "ท่อไตขยายใหญ่ขึ้น" },
+                    { id: 2, text: "เต้านมขยายใหญ่ขึ้น" },
+                    { id: 3, text: "ลำไส้เคลื่อนไหวน้อยลง" },
+                    { id: 4, text: "หูรูดกระเพาะอาหารคลายตัว" }
+                ],
+                correct: 2,
+                explanation: "<strong>ตอบ ข้อ 2</strong> เต้านมขยายใหญ่ขึ้น<br><br><strong>เหตุผล:</strong> Hormone estrogen กระตุ้นการทำงานท่อน้ำนม ต่อมน้ำนม และหัวนม ทำให้เต้านมขยายขนาด ใหญ่ขึ้นและคัดตึง"
+            },
+            {
+                id: 19,
+                text: "ข้อ 19 อาการจุกแน่น เรอเปรี้ยว ร้อนในลำคอ หลังรับประทานอาหาร ของหญิงตั้งครรภ์เกิดจากสาเหตุใด",
+                choices: [
+                    { id: 1, text: "กระเพาะอาหารคลายตัว ทำให้อาหารย่อยช้า" },
+                    { id: 2, text: "การหลั่งน้ำย่อยเพิ่มขึ้น ทำให้น้ำย่อยไหลย้อนกลับ" },
+                    { id: 3, text: "กระเพาะอาหารบิดตัวมาก ทำให้อาหารไหลย้อนกลับ" },
+                    { id: 4, text: "หูรูดกระเพาะอาหารส่วนบนคลายตัว ทำให้น้ำย่อยไหลย้อนกลับ" }
+                ],
+                correct: 4,
+                explanation: "<strong>ตอบ ข้อ 4</strong> หูรูดกระเพาะอาหารส่วนบนคลายตัว ทำให้น้ำย่อยไหลย้อนกลับ<br><br><strong>เหตุผล:</strong> อาการเรอเปรี้ยว แสบร้อนในอก และในลำคอ (Heart burn) เกิดเนื่องจากฮอร์โมนโปรเจสเตอโรนทำ ให้หูรูดกระเพาะอาหารส่วนบนคลายตัว ทำให้กรดไหลย้อนกลับมาที่หลอดอาหารส่วนล่าง"
+            },
+            {
+                id: 20,
+                text: "ข้อ 20 หญิงตั้งครรภ์ ที่มีอาการเปลี่ยนแปลงด้านจิตสังคมที่เหมาะสม คือข้อใด",
+                choices: [
+                    { id: 1, text: "ครรภ์แรก GA 16 wk รู้สึกไม่แน่ใจว่าตนเองตั้งครรภ์" },
+                    { id: 2, text: "ครรภ์แรก GA 20 wk รู้สึกตื่นเต้นเมื่อลูกดิ้นครั้งแรก" },
+                    { id: 3, text: "ครรภ์หลัง GA 24 wk รู้สึกวิตกกังวลเกี่ยวกับการคลอด" },
+                    { id: 4, text: "ครรภ์หลัง GA 32 wk เริ่มจินตนาการถึงรูปร่างหน้าตาของทารก" }
+                ],
+                correct: 2,
+                explanation: "<strong>ตอบ ข้อ 2</strong> ครรภ์แรก GA 20 wk รู้สึกตื่นเต้นเมื่อลูกดิ้นครั้งแรก<br><br><strong>เหตุผล:</strong> การเปลี่ยนแปลงทางด้านอารมณ์ของหญิงตั้งครรภ์ ไตรมาสที่ 1 (1-14 wk) รู้สึกไม่แน่ใจว่าตนเองตั้งครรภ์หรือไม่ รู้สึกแปลกใจเมื่อตนเองตั้งครรภ์ รู้สึกเสียใจใน การสูญเสียบทบาทเดิมเพื่อรับผิดชอบต่อบทบาทที่เพิ่มขึ้นกลัวและเพ้อฝัน อารมณ์แปรปรวน ความสนใจและ ต้องการทางเพศลดลง ไตรมาสที่ 2 (15-28 wk) ยอมรับการตั้งครรภ์ รับรู้การดิ้นของทารกในครรภ์ รักและเอาใจใส่ตนเองรับรู้ว่า ตนเองมีรูปร่างที่โตขึ้น ไตรมาสที่ 3 (29-40 wk) วิตกกังวลเมื่อใกล้เข้าสู่ระยะคลอด ไม่สุขสบายจากการที่ท้องมีขนาดใหญ่ขึ้น เหนื่อย ล้า อาจนอนไม่ค่อยหลับ กลัวการเจ็บครรภ์และการคลอด กลัวไปคลอดไม่ทัน กลัวว่าจะคลอดเกินกำหนด"
+            },
+            {
+                id: 21,
+                text: "ข้อ 21 หญิงอายุ 25 ปี จำประจำเดือนครั้งสุดท้ายไม่ได้ หน้าท้องโตขึ้น Strip urine pregnancy test เป็นสีแดง 2 แถบ แพทย์ตรวจพบ Hegar's sign และเห็นการเคลื่อนไหวของทารกทางหน้าท้อง อาการ Positive sign คือข้อใด",
+                choices: [
+                    { id: 1, text: "หน้าท้องโตขึ้น" },
+                    { id: 2, text: "พบ Hegar's sign" },
+                    { id: 3, text: "เห็นการเคลื่อนไหวของทารกทางหน้าท้อง" },
+                    { id: 4, text: "Strip urine pregnancy test เป็นสีแดง 2 แถบ" }
+                ],
+                correct: 3,
+                explanation: "<strong>ตอบ ข้อ 3</strong> เห็นการเคลื่อนไหวของทารกทางหน้าท้อง<br><br><strong>เหตุผล:</strong> positive sign หมายถึง อาการและแสดงที่สามารถวินิจฉัยได้ว่า ตั้งครรภ์อย่างแน่นอน เช่น พบ FHS เห็นการเคลื่อนไหวของทารก (fetal movement) และ อัลตร้าซาวด์ พบ gestational sac หรือเห็นตัวทารก"
+            },
+            {
+                id: 22,
+                text: "ข้อ 22 หญิงตั้งครรภ์ที่ 4 บุตรคนแรกคลอด GA 35 wk บุตรคนที่ 2 คลอด GA 37+5 wk บุตรคนที่ 3 แท้ง มี ประจำเดือนครั้งสุดท้ายวันที่ 28 – 31 สิงหาคม 2560 การลงบันทึกทางสูติกรรมและกำหนดวันคลอดที่ถูกต้อง คือข้อ ใด",
+                choices: [
+                    { id: 1, text: "G4 P1-1-1-2 EDC 4 มิถุนายน 2561" },
+                    { id: 2, text: "G4 P1-1-1-1 EDC 4 พฤษภาคม 2561" },
+                    { id: 3, text: "G4 P0-2-1-2 EDC 4 มิถุนายน 2561" },
+                    { id: 4, text: "G4 P0-1-1-2 EDC 4 พฤษภาคม 2561" }
+                ],
+                correct: 1,
+                explanation: "<strong>ตอบ ข้อ 1</strong> G4 P1-1-1-2 EDC 4 มิถุนายน 2561<br><br><strong>เหตุผล:</strong> 1) การบันทึกประวัติการตั้งครรภ์ G คือ จำนวนครั้งของการตั้งครรภ์ P คือ การผ่านการคลอด ประกอบด้วย 4 เรื่อง คือ จำนวนครั้งของการคลอดครบกำหนด จำนวนครั้งของการคลอดก่อนกำหนด จำนวนครั้งการแท้ง จำนวนบุตรมีชีวิต 2. การคำนวณกำหนดคลอด โดยวิธี Naegele's rule นับจาก LMP ย้อนหลัง 3 เดือน แล้วบวก 7 วัน หรือนับจาก LMP ไป 9 เดือน แล้วนับบวก 7 วัน"
+            },
+            {
+                id: 23,
+                text: "ข้อ 23 หญิงตั้งครรภ์ 12 สัปดาห์ ผลเลือด MCV 77 fl, DCIP positive, OF positive คำอธิบายที่เหมาะสม คือข้อ ใด",
+                choices: [
+                    { id: 1, text: "มีภาวะซีด ให้รับประทานอาหารที่มีธาตุเหล็กสูง" },
+                    { id: 2, text: "บอกว่าเป็นพาหะโรคธาลัสซีเมียไม่มีผลต่อทารกในครรภ์" },
+                    { id: 3, text: "ทารกมีโอกาสเป็นโรคธาลัสซีเมีย แนะนำให้ยุติการตั้งครรภ์" },
+                    { id: 4, text: "ทารกเสียงต่อการเป็นโรคธาลัสซีเมีย แนะนำให้สามีมาตรวจเลือด" }
+                ],
+                correct: 4,
+                explanation: "<strong>ตอบ ข้อ 4</strong> ทารกเสี่ยงต่อการเป็นโรคธาลัสซีเมีย แนะนำให้สามีมาตรวจเลือด<br><br><strong>เหตุผล:</strong> การตรวจคัดกรองพาหะธาลัสซีเมีย ค่าปกติ MCV มากกว่า 80 fl, OF Negative, DCIP Negative หากมีค่า MCV 78, DCIP Positive หรือ OF Positive แสดงว่าหญิงตั้งครรภ์อาจจะเป็นพาหะหรือเป็น โรคธาลัสซีเมีย ควรแนะนำให้พาสามีมาตรวจเลือดคัดกรองโรคธาลัสซีเมียเพื่อประเมินโอกาสเสี่ยงของทารกใน ครรภ์"
+            },
+            {
+                id: 24,
+                text: "ข้อ 24 หญิงตั้งครรภ์ที่มีความผิดปกติต้องส่งต่อแพทย์ทันที คือข้อใด",
+                choices: [
+                    { id: 1, text: "VDRL titer เท่ากับ 1:4, TPHA Negative" },
+                    { id: 2, text: "Hemoglobin 10 gm%, Hematocrit 30%" },
+                    { id: 3, text: "BMI 25 kg/m2, Urine Sugar+1, GCT 130 mg%" },
+                    { id: 4, text: "HAI titer ครั้งที่ 1 เท่ากับ 1:8 และครั้งที่ 2 เท่ากับ 1:64" }
+                ],
+                correct: 4,
+                explanation: "<strong>ตอบ ข้อ 4</strong> HAI titer ครั้งที่ 1 เท่ากับ 1:8 และครั้งที่ 2 เท่ากับ 1:64<br><br><strong>เหตุผล:</strong> การตรวจ HAI titer เป็นการตรวจเพื่อวินิจฉัยการติดเชื้อหัดเยอรมัน โดยการตรวจ 2 ครั้ง ห่างกัน ประมาณ 2 สัปดาห์ การติดเชื้อหัดเยอรมันจะพบจากการตรวจ HAI titer ครั้งหลังสูงกว่าครั้งแรก 4 เท่า"
+            },
+            {
+                id: 25,
+                text: "ข้อ 25 หญิงอายุ 24 ปี มาฝากครรภ์ โดยให้ประวัติการได้รับวัคซีนป้องกันบาดทะยัก 3 เข็ม เมื่อ 5 ปีก่อน การพิจารณาฉีดวัคซีนที่เหมาะสม คือข้อใด",
+                choices: [
+                    { id: 1, text: "ไม่ต้องฉีดในครรภ์นี้" },
+                    { id: 2, text: "ฉีดกระตุ้น 1 เข็มขณะตั้งครรภ์" },
+                    { id: 3, text: "ฉีดเข็มที่ 1 ขณะตั้งครรภ์ และเข็มที่ 2 ห่างกัน 1 เดือน" },
+                    { id: 4, text: "ฉีด 1 เข็มขณะตั้งครรภ์และฉีดอีก 1 เข็มหลังคลอด 6 เดือน" }
+                ],
+                correct: 1,
+                explanation: "<strong>ตอบ ข้อ 1</strong> ไม่ต้องฉีดในครรภ์นี้<br><br><strong>เหตุผล:</strong> หญิงให้ประวัติการได้รับวัคซีนป้องกันบาดทะยัก ครบเข็มที่ 3 เมื่อ 5 ปีก่อน ไม่ต้องฉีด เพราะการฉีด บาดทะยักครบ 3 เข็มมีภูมิคุ้มกันได้ถึง 10 ปี"
+            },
+            {
+                id: 26,
+                text: "ข้อ 26 การออกกำลังกายที่เหมาะสมสำหรับหญิงตั้งครรภ์ไตรมาสที่ 2 คือข้อใด",
+                choices: [
+                    { id: 1, text: "ว่ายน้ำ 30 นาที ต่อสัปดาห์" },
+                    { id: 2, text: "เดินวันละ 30 นาที 5 วัน ต่อสัปดาห์" },
+                    { id: 3, text: "ปั่นจักรยานนาน 15 นาที 2 วันต่อสัปดาห์" },
+                    { id: 4, text: "วิ่งเหยาะๆ วันละ 15 นาที 3 วัน ต่อสัปดาห์" }
+                ],
+                correct: 2,
+                explanation: "<strong>ตอบ ข้อ 2</strong> เดินวันละ 30 นาที 5 วันต่อสัปดาห์<br><br><strong>เหตุผล:</strong> การออกกำลังกายของหญิงตั้งครรภ์ควรเป็นระดับปานกลาง อย่างน้อย 20 - 30 นาทีประมาณ 3 - 5 วันต่อสัปดาห์ หรือเกือบทุกวัน ชนิดของการออกกำลังกายที่เหมาะสมได้แก่ การเดิน ว่ายน้ำ ขี่จักรยานอยู่กับ ที่ โยคะ ยืดเหยียดกล้ามเนื้อ ควรเริ่มเมื่อไม่มีอาการแพ้ท้องหรือหลัง 12 สัปดาห์"
+            },
+            {
+                id: 27,
+                text: "ข้อ 27 หญิงตั้งครรภ์แรกมาฝากครรภ์ตามนัด GA 35 wk รู้สึกกังวลใจเมื่อสามีต้องการมีเพศสัมพันธ์ เพราะกลัวจะคลอดก่อนกำหนด คำแนะนำที่เหมาะสม คือข้อใด",
+                choices: [
+                    { id: 1, text: "ให้สามีใช้วิธีการหลั่งภายนอก" },
+                    { id: 2, text: "ควรงดมีเพศสัมพันธ์จนกระทั่งคลอด" },
+                    { id: 3, text: "ให้สามีใช้วิธีสำเร็จความใคร่ด้วยตนเอง" },
+                    { id: 4, text: "มีเพศสัมพันธ์ได้แต่เลือกใช้ท่าที่เหมาะสม" }
+                ],
+                correct: 4,
+                explanation: "<strong>ตอบ ข้อ 4</strong> มีเพศสัมพันธ์ได้แต่เลือกใช้ท่าที่เหมาะสม<br><br><strong>เหตุผล:</strong> สามารถมีเพศสัมพันธ์ได้ตามปกติระหว่างตั้งครรภ์ เพราะหญิงตั้งครรภ์รายนี้ไม่มีภาวะถุงน้ำแตก การ เจ็บครรภ์และเลือดออกทางช่องคลอด และต้องเลือกท่าที่เหมาะสม"
+            },
+            {
+                id: 28,
+                text: "ข้อ 28 หญิงตั้งครรภ์แรก GA 20 wk ตรวจพบเยื่อบุตาซีด Hct 30 % รับประทานยาเสริมธาตุเหล็ก แล้วมีอาการคลื่นไส้อาเจียน คำแนะนำที่เหมาะสม คือข้อใด",
+                choices: [
+                    { id: 1, text: "ลดปริมาณยาเสริมธาตุเหล็ก" },
+                    { id: 2, text: "รับประทานยาพร้อมนมเปรี้ยว" },
+                    { id: 3, text: "รับประทานยาหลังอาหารทันที" },
+                    { id: 4, text: "รับประทานยาแก้คลื่นไส้ร่วมด้วย" }
+                ],
+                correct: 3,
+                explanation: "<strong>ตอบ ข้อ 3</strong> ให้รับประทานยาหลังอาหารทันที<br><br><strong>เหตุผล:</strong> ยาเสริมธาตุเหล็ก ควรรับประทานระหว่างมื้ออาหาร และรับประทานพร้อมน้ำผลไม้รสเปรี้ยวเพราะ จะถูกดูดซึมได้ดีขณะท้องว่าง แต่ไม่ควรรับประทานพร้อมนม ไข่แดง ชา กาแฟเพราะจะขัดขวางการดูดซึมธาตุ เหล็ก แต่ในรายที่คลื่นไส้อาเจียนให้รับประทานยาเสริมธาตุเหล็กพร้อมหรือหลังอาหารทันที เนื่องจากการ รับประทานธาตุเหล็กเมื่อท้องว่างจะกระตุ้นเยื่อบุทางเดินอาหาร"
+            },
+            {
+                id: 29,
+                text: "ข้อ 29 หญิงตั้งครรภ์ GA 35 wk พนักงานจัดเรียงสินค้า ต้องเดินทางโดยรถยนต์ส่วนตัว คำแนะนำในการส่งเสริมสุขภาพมารดาและทารกในครรภ์ที่เหมาะสม คือข้อใด",
+                choices: [
+                    { id: 1, text: "ไม่ยกของหนักเกินกว่า 1 กิโลกรัม" },
+                    { id: 2, text: "ไม่ยืนทำงานนานเกิน 6 ชั่วโมง/วัน" },
+                    { id: 3, text: "ไม่ก้มตัวหยิบของเกิน 2 ครั้ง/ชั่วโมง" },
+                    { id: 4, text: "ขณะเดินทางโดยรถยนต์ ควรคาดเข็มขัดผ่านหน้าท้อง" }
+                ],
+                correct: 3,
+                explanation: "<strong>ตอบ ข้อ 3</strong> ไม่ก้มตัวหยิบของเกิน 2 ครั้ง/ชั่วโมง<br><br><strong>เหตุผล:</strong> แนวทางการดูแลตนเองของหญิงตั้งครรภ์ มีดังนี้<br>1. ควรออกกำลังกายหลังอาหาร 1-2 ชั่วโมง<br>2. ไม่ควรยืนนานมากกว่า 4 ชั่วโมง<br>3. ไม่ควรนั่งหรือยืนทำงานมากกว่า 8 ชั่วโมง อาจหยุดพักระหว่างการทำงาน<br>4. ไม่ควรยกของหนักมากกว่า 25 ปอนด์หรือ 11.4 กิโลกรัมเป็นเวลานานซ้ำๆ<br>5. การเดินทางโดยรถยนต์ ไม่ควรรัดเข็มขัดพาดผ่านหน้าท้อง ควรพาดใต้ท้องและอีกเส้นพาดจากสะโพก ไปหัวไหล่<br>6. ไม่ควรก้มตัวลงมากกว่า 2 ครั้ง/ชั่วโมง เป็นต้น"
+            },
+            {
+                id: 30,
+                text: "ข้อ 30 หญิงตั้งครรภ์ GA 32 wk หลังแก้ไขปัญหาหัวนมสั้นโดยวิธี Hoffman's maneuver หัวนมยังบุ๋มอยู่ ตรวจพบลานนมแข็ง คำแนะนำที่เหมาะสม คือข้อใด",
+                choices: [
+                    { id: 1, text: "ใช้วิธี Hoffman's maneuver เช้าและเย็นต่อไปจนกว่าหัวนมจะยื่นออกมา" },
+                    { id: 2, text: "ใช้วิธี Hoffman's maneuver เช้าและเย็นร่วมกับการใช้ปทุมแก้วในช่วงเวลากลางวัน" },
+                    { id: 3, text: "นวดเต้านมเบาๆอย่างถูกวิธี ร่วมกับการใช้ Syringe puller วันละ 3 ครั้ง ๆ ละ 5-10 นาที" },
+                    { id: 4, text: "ให้ใช้มือดึงหัวนม 1-2 นาทีทุกครั้งหลังอาบน้ำ ทำซ้ำ 2-3 ครั้งร่วมกับการใช้ Nipple puller" }
+                ],
+                correct: 2,
+                explanation: "<strong>ตอบ ข้อ 2</strong> ใช้วิธี Hoffman's maneuver เช้าและเย็นร่วมกับการใช้ปทุมแก้วในช่วงเวลากลางวัน<br><br><strong>เหตุผล:</strong> การแก้ไขหัวนมที่ผิดปกติช่วงก่อนคลอดมีหลายวิธี<br>1. แนะนำให้ใช้วิธี Hoffman's maneuver โดยทำซ้ำ 5 - 10 ครั้ง หลังอาบน้ำเข้าและเย็น<br>2. ใช้ Syring puller ทำนาน 5-10 นาที<br>3. การใช้ Nipple puller ทำนาน 5-10 นาที<br>4. การใช้ประทุมแก้ว(Breast shells) เริ่มใส่ไตรมาสที่ 3 ช่วงแรกใส่งาน 30 นาทีหลังจากนั้นใส่ในช่วง กลางวัน และช่วยให้ลานนมยืดหยุ่น<br>5. การดึงและคลึงหัวนม (Nipple pulling or rolling) ดึงหัวนมนาน 2 - 5 นาทีทำซ้ำ 2-3 ครั้ง<br>จากสถานการณ์อายุครรภ์ 32 wk ไตรมาส 3 หัวนมบุ๋ม ลานนมแข็ง จึงควรใช้ Hoffman's maneuver ต่อ และร่วมกับ Breast shells ในช่วงกลางวัน ซึ่งช่วยให้ลานนมนุ่ม หัวนมชูชันมากขึ้น"
+            },
+            {
+                id: 31,
+                text: "ข้อ 31 หญิงตั้งครรภ์แรก ระดับยอดมดลูก 1/4 > ต้องการส่งเสริมพัฒนาการทารกในครรภ์ คำแนะนำที่เหมาะสมที่สุด คือข้อใด",
+                choices: [
+                    { id: 1, text: "ลูบหน้าท้อง พูดคุยกับทารก" },
+                    { id: 2, text: "นั่งเก้าอี้โยก ใช้ไฟฉายส่องหน้าท้อง" },
+                    { id: 3, text: "ใช้ไฟฉายส่องหน้าท้อง ออกกำลังกายด้วยการเต้นรำ" },
+                    { id: 4, text: "เปิดเพลงเบาๆ ใช้กระเป๋าน้ำร้อนสลับน้ำเย็นวางบนหน้าท้อง" }
+                ],
+                correct: 1,
+                explanation: "<strong>ตอบ ข้อ 1</strong> ลูบหน้าท้อง พูดคุยกับทารก<br><br><strong>เหตุผล:</strong> การส่งเสริมพัฒนาการของทารกในครรภ์ การส่งเสริมลูบหน้าท้องหรือกดเบาๆ ที่หน้าท้องเป็นการ กระตุ้นประสาทสัมผัสทารกในครรภ์สามารถเริ่มทำได้เมื่อ 8 สัปดาห์เป็นต้นไป การพูดด้วยเสียงหรือฟังเพลง เมื่ออายุครรภ์ตั้งแต่ 16 - 20 สัปดาห์ทารกในครรภ์สามารถประมวลผลจากเสียงที่ได้ยิน ดังนั้นในอายุครรภ์ 16 สัปดาห์ การลูบหน้าท้องและการพูดคุยกับทารก จึงสามารถทำได้เหมาะสม สำหรับการประคบร้อนเย็น การ เปิดไฟส่องท้อง ควรเริ่มเมื่อ 28 สัปดาห์ เนื่องจากไตรมาสที่ 3 เซลล์สมองและระบบประสาทจะสมบูรณ์และ ตื่นตัว ทารกจะสามารถสื่อความต้องการและความรู้สึกตอบโต้ได้มากขึ้นลืมตา หลับตา การตอบสนองต่อแสง และสัมผัสร้อนเย็น"
+            },
+            {
+                id: 32,
+                text: "ข้อ 32 หญิงตั้งครรภ์แรก GA 36 wk ขาดความมั่นใจ และกังวลเกี่ยวกับการคลอด การเตรียมคลอดตามแนวคิดของลามาซ คือข้อใด",
+                choices: [
+                    { id: 1, text: "ให้ดูวิดีโอเกี่ยวกับการคลอด" },
+                    { id: 2, text: "ฝึกการหายใจในระยะคลอด" },
+                    { id: 3, text: "ให้พูดคุยกับผู้ที่มีประสบการณ์การคลอด" },
+                    { id: 4, text: "สอนการบริหารร่างกายเพื่อเตรียมการคลอด" }
+                ],
+                correct: 2,
+                explanation: "<strong>ตอบ ข้อ 2</strong> ฝึกการหายใจในระยะคลอด<br><br><strong>เหตุผล:</strong> Lamaze Method เป็นการเตรียมตัวเพื่อการคลอดด้วยวิธีจิตป้องกัน มีหลักการ คือ 1) การสร้าง เงื่อนไขให้ผู้คลอด 2) มุ่งจุดสนใจเพื่อเบี่ยงเบนความสนใจ 3) ปฏิบัติการได้โดยไม่ต้องมีผู้กำกับวิธีที่นิยมใช้ คือ การใช้เทคนิคการหายใจเพื่อบรรเทาปวดในระยะคลอด"
+            },
+            {
+                id: 33,
+                text: "ข้อ 33 สามีของหญิงตั้งครรภ์ GA 20 wk. ต้องการมีส่วนร่วมในการสร้างสัมพันธภาพกับทารกในครรภ์ คำแนะนำสามีที่เหมาะสม คือข้อใด",
+                choices: [
+                    { id: 1, text: "พูดคุยกับทารกในครรภ์ทุกวัน" },
+                    { id: 2, text: "จัดหาและเปิดเพลงคลาสสิคให้ภรรยาฟัง" },
+                    { id: 3, text: "จัดเตรียมเสื้อผ้า และของใช้สำหรับมารดาและทารก" },
+                    { id: 4, text: "พูดคุย ปรึกษากับหญิงตั้งครรภ์ในการวางแผนเลี้ยงดูบุตร" }
+                ],
+                correct: 1,
+                explanation: "<strong>ตอบ ข้อ 1</strong> พูดคุยกับทารกในครรภ์ทุกวัน<br><br><strong>เหตุผล:</strong> ในหญิงตั้งครรภ์ไตรมาสที่ 2 จะเริ่มมีความรู้สึกถึงบทบาทของบิดาในระยะนี้มากขึ้น เมื่อได้จับต้อง ขณะทารกดิ้นในครรภ์ภรรยา การได้ฟังเสียงหัวใจทารกในครรภ์จะช่วยส่งเสริมให้บิดามีความรู้สึกผูกพันกับ บุตร สัมพันธ์กับการพูดคุยกับทารกในครรภ์ทำให้สามีมีการรับรู้การมีตัวตนของทารกในครรภ์ เป็นการส่งเสริม สัมพันธภาพมากขึ้น"
+            },
+            {
+                id: 34,
+                text: "ข้อ 34 หญิงตั้งครรภ์อายุ 18 ปี มาฝากครรภ์พร้อมสามี เมื่ออายุครรภ์ 14 สัปดาห์ เรียนอยู่ระดับอุดมศึกษา ทำงานเสริมเป็นพริตตี้ รู้สึกสับสนบางครั้งอยากทำแท้ง คำแนะนำที่เหมาะสม คือข้อใด",
+                choices: [
+                    { id: 1, text: "ให้พบแพทย์ เพื่อขอรับคำปรึกษา" },
+                    { id: 2, text: "นัดมารับการประเมินความเครียดครั้งต่อไป" },
+                    { id: 3, text: "ให้อ่านหนังสือเกี่ยวกับการปฏิบัติตัวขณะตั้งครรภ์" },
+                    { id: 4, text: "ให้สามีและญาติช่วยดูแล เพื่อประคับประคองจิตใจ" }
+                ],
+                correct: 4,
+                explanation: "<strong>ตอบ ข้อ 4</strong> ให้สามีและญาติช่วยดูแล เพื่อประคับประคองจิตใจ<br><br><strong>เหตุผล:</strong> ไตรมาสแรกหญิงตั้งครรภ์ยังรู้สึกสองฝักสองฝ่าย กลัวที่จะรับบทบาทใหม่ไม่ยอมรับการตั้งครรภ์ ใน ระยะนี้ครอบครัวต้องเข้ามามีส่วนร่วมในการประคับประคองด้านจิตใจ จึงควรให้สามีและญาติช่วยดูแลด้าน จิตใจ"
+            },
+            {
+                id: 35,
+                text: "ข้อ 35 หญิงตั้งครรภ์ GA 35 wk G3 P0-1-1-1 มีอาการวิตกกังวล หน้าท้องตึงแข็งเป็นบางครั้ง กลัวการคลอดก่อนกำหนด คำอธิบายที่เหมาะสม คือข้อใด",
+                choices: [
+                    { id: 1, text: "มารดาสามารถช่วยป้องกันได้โดยสังเกตอาการผิดปกติ" },
+                    { id: 2, text: "การเจ็บครรภ์คลอดก่อนกำหนดไม่เกิดขึ้นทุกครั้งที่ตั้งครรภ์" },
+                    { id: 3, text: "โรงพยาบาลมีแพทย์เฉพาะทางและอุปกรณ์ทางการแพทย์ที่ทันสมัย" },
+                    { id: 4, text: "อายุครรภ์ใกล้ครบกำหนดแล้วมีโอกาสเกิดการคลอดก่อนกำหนดได้น้อย" }
+                ],
+                correct: 1,
+                explanation: "<strong>ตอบ ข้อ 1</strong> มารดาสามารถช่วยป้องกันได้โดยสังเกตอาการผิดปกติ<br><br><strong>เหตุผล:</strong> ไตรมาสที่ 3 หญิงตั้งครรภ์จะมีความเครียดและวิตกกังวล เมื่อใกล้เข้าสู่ระยะคลอด การสนับสนุนให้ หญิงตั้งครรภ์มีความมั่นใจในสมรรถนะของตนเองและสามารถปรับบทบาทเป็นมารดาได้อย่างเหมาะสมดังนั้น การสนับสนุนให้หญิงตั้งครรภ์สังเกตอาการตนเองเพื่อป้องกันอาการผิดปกติช่วยให้เกิดความมั่นใจในสมรรถนะ ของตนเอง พร้อมที่จะเผชิญเหตุการณ์ที่จะเกิดขึ้นได้"
+            },
+            {
+                id: 36,
+                text: "ข้อ 36 หญิงตั้งครรภ์ที่ 2 GA 28 wk เป็นตะคริวที่น่องทั้งสองข้างทุกวัน คำแนะนำที่เหมาะสม คือข้อใด",
+                choices: [
+                    { id: 1, text: "นอนยกขาสูง" },
+                    { id: 2, text: "ประคบด้วยความเย็น" },
+                    { id: 3, text: "หลีกเลี่ยงการกดปลายเท้าลง" },
+                    { id: 4, text: "นวดบริเวณน่องขณะมีอาการ" }
+                ],
+                correct: 3,
+                explanation: "<strong>ตอบ ข้อ 3</strong> หลีกเลี่ยงการกดปลายเท้าลง<br><br><strong>เหตุผล:</strong> การแก้ไขอาการตะคริว 1. ตะคริวที่น่องแก้ไขโดยวิธี calf stretch 2. ประคบร้อน ไม่ควรนวด 3. วางท่าให้ถูกต้อง 4. ทานอาหารที่มีแคลเซียม 5. เป็นมากรายงานแพทย์เพื่อพิจารณาให้ยาเสริมแคลเซียม 6. หลบหลีกเลี่ยงการยืนนานๆหรือนั่งห้อยเท้านาน 7. หลีกเลี่ยงการกดปลายเท้าลง (Plantar flexion) ไม่นั่งไขว้ขา 8. แต่หลีกเลี่ยงเครื่องดื่มที่มีฟอสฟอรัสสูง เช่น น้ำโซดา น้ำอัดลม และเครื่องดื่มที่มีแอลกอฮอล์ 9. สวมรองเท้าส้นเตี้ย 10. หลีกเลี่ยงเสื้อผ้าหรือถุงน่องรัดแน่น"
+            },
+            {
+                id: 37,
+                text: "ข้อ 37 หญิงตั้งครรภ์ GA 37 wk บ่นปวดแสบปวดร้อนที่ยอดอก คำแนะนำที่เหมาะสม คือข้อใด",
+                choices: [
+                    { id: 1, text: "หลีกเลี่ยงอาหารรสจัดและไขมันสูง" },
+                    { id: 2, text: "ดื่มน้ำมากๆ หลังรับประทานอาหาร" },
+                    { id: 3, text: "รับประทานอาหารตรงเวลาครบ 3 มื้อ" },
+                    { id: 4, text: "นอนตะแคงซ้ายหลังรับประทานอาหารทันที" }
+                ],
+                correct: 1,
+                explanation: "<strong>ตอบ ข้อ 1</strong> หลีกเลี่ยงอาหารรสจัดและไขมันสูง<br><br><strong>เหตุผล:</strong> การบรรเทาอาการแสบร้อนยอดอก ได้แก่ 1. ทานอาหารตรงเวลารับประทานทีละน้อยแต่บ่อยครั้ง 5-6 มื้อต่อวัน 2. ควรดื่มน้ำ 8-10 แก้ว/วัน และควรแบ่งการดื่มน้ำทีละน้อยตลอดวัน 3. หลีกเลี่ยงอาหารไขมันและอาหารรสจัด 4. ไม่ดื่มน้ำพร้อมกับรับประทานอาหาร 5. ไม่นอนราบหลังอาหารทันที ควรนั่ง หรือนอนหัวสูงอย่างน้อย 30 นาที 6. นอนตะแคงข้างขวา และใช้หมอน 2 ใบหนุนศีรษะและลำตัวสูงขึ้นเพื่ออาหารย่อยดีขึ้น 7. หลีกเลี่ยงการสูบบุหรี่ ทำให้เพิ่มการหลั่งกรดในกระเพาะอาหาร 8. หลีกเลี่ยงชา กาแฟ น้ำอัดลม และเครื่องดื่มแอลกอฮอล์ เนื่องจากอาหารเหล่านี้ ทำให้กล้ามเนื้อหูรูด ของหลอดอาหารส่วนล่างคลายตัว 9. หลีกเลี่ยงอาหารก่อนเข้านอนเป็นเวลา 1-3 ชม."
+            },
+            {
+                id: 38,
+                text: "ข้อ 38 ผู้คลอด G1P0 Cx. dilated 3 cm., Eff. 90%, Station 0, MI, I 4', D 35\", Severity++ รอคลอดมา 6 ชั่วโมง ซักถามเกี่ยวกับการคลอดบ่อยครั้ง ผุดลุกผุดนั่ง การพยาบาลที่เหมาะสม คือข้อใด",
+                choices: [
+                    { id: 1, text: "อยู่ข้างๆ ผู้คลอดตลอดเวลา เพื่อให้กำลังใจ" },
+                    { id: 2, text: "ช่วยจัดท่า เพื่อเสริมการเคลื่อนต่ำของส่วนนำ" },
+                    { id: 3, text: "อธิบายเกี่ยวกับการดำเนินการคลอด เพื่อลดความกังวล" },
+                    { id: 4, text: "ยกไม้กั้นเตียงขึ้น เพื่อป้องกันอุบัติเหตุจากการพลัดตกเตียง" }
+                ],
+                correct: 3,
+                explanation: "<strong>ตอบ ข้อ 3</strong> อธิบายเกี่ยวกับการดำเนินการคลอด เพื่อลดความกังวล<br><br><strong>เหตุผล:</strong> การเปลี่ยนแปลงจิตสังคมของผู้คลอดในระยะที่ 1 ของการคลอด ที่พบบ่อยๆคือ ความวิตกกังวลหรือ ความเครียด (anxiety or stress) จากสาเหตุ ถูกแยกจากสังคม การเจ็บครรภ์คลอด ขาดความรู้ ฯลฯ จาก โจทย์ผู้คลอดมีการซักถามเกี่ยวกับการคลอดบ่อยครั้ง ฉะนั้น จำเป็นต้องอธิบายเกี่ยวกับการดำเนินการคลอด เพื่อลดความวิตกกังวล."
+            },
+            {
+                id: 39,
+                text: "ข้อ 39 ผู้คลอด G2 P0-1-1-0 GA 39 wk Cx. dilated 8 cm, Eff 100%, Station +1, MI, I 2'30\", D 50\" Severity +++ ร้องบิดตัวไปมา รู้สึกปวดเหมือนอยากถ่ายอุจจาระ การพยาบาลที่เหมาะสมคือข้อใด",
+                choices: [
+                    { id: 1, text: "ช่วยนวดบริเวณหลัง เพื่อบรรเทาอาการปวด" },
+                    { id: 2, text: "อธิบายเหตุผลของการปวดถ่ายอุจจาระ เนื่องจากศีรษะทารกเคลื่อนลงต่ำ" },
+                    { id: 3, text: "พาผู้คลอดไปห้องน้ำและยืนอยู่เป็นเพื่อน เพื่อให้การช่วยเหลือกรณีฉุกเฉิน" },
+                    { id: 4, text: "นำหม้อนอนมาให้ที่เตียงเมื่อผู้คลอดรู้สึกอยากถ่าย เพื่อป้องกันการเกิดอุบัติเหตุ" }
+                ],
+                correct: 2,
+                explanation: "<strong>ตอบ ข้อ 2</strong> อธิบายเหตุผลของการปวดถ่ายอุจจาระ เนื่องจากศีรษะทารกเคลื่อนลงต่ำ<br><br><strong>เหตุผล:</strong> ในระยะใกล้คลอด (transitional phase) ผู้คลอดมีความรู้สึกอยากเบ่ง เพราะว่า ส่วนของทารกเลื่อน ลงมากดกับ pelvic floor และ rectum ทำให้ผู้คลอดรู้สึกอยากถ่ายอุจจาระและอยากเบ่ง"
+            },
+            {
+                id: 40,
+                text: "ข้อ 40 การนำทฤษฎีควบคุมประตู (Gate control theory) มาใช้เพื่อบรรเทาความเจ็บปวดในระยะคลอด คือข้อใด",
+                choices: [
+                    { id: 1, text: "Cx. dilated 2 cm.ให้คุยกับญาติ" },
+                    { id: 2, text: "Cx. dilated 4 cm.ปลอบโยนให้กำลังใจ" },
+                    { id: 3, text: "Cx. dilated 6 cm.นวดกระเบนเหน็บ" },
+                    { id: 4, text: "Cx. dilated 8 cm. ควบคุมการหายใจ" }
+                ],
+                correct: 3,
+                explanation: "<strong>ตอบ ข้อ 3</strong> Cx. dilated 6 cm.นวดกระแบนเหน็บ<br><br><strong>เหตุผล:</strong> เมลแซคและวอลล์ กล่าวถึงกลไกการปิดเปิดประตูรู้ว่ามีความเกี่ยวข้องกับการส่งผ่านพลังประสาท ของความเจ็บปวด (pain impulses) ซึ่งในระยะที่ 1 ของการคลอด ความเจ็บปวดจะมีลักษณะเป็นความ เจ็บปวดจากอวัยวะภายใน (visceral pain) คือ มีอาการปวดแบบ pull ache, cramping ส่งผลให้ผู้คลอด ปวดหลัง คือ ปวดบริเวณกระดูกกระเบนเหน็บ เพราะ ฉะนั้นการนวดกระเบนเหน็บ จะช่วยบรรเทาอาการ ปวดได้"
+            }
+        ];
+
+        let currentIndex = 0;
+        let answeredState = new Array(questions.length).fill(null);
+        let timerInterval = null;
+        let totalSeconds = 0;
+
+        function startQuiz() {
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('quiz-header').classList.remove('hidden');
+            document.getElementById('question-view').classList.remove('hidden');
+            
+            totalSeconds = 0;
+            updateTimerDisplay();
+            timerInterval = setInterval(() => {
+                totalSeconds++;
+                updateTimerDisplay();
+            }, 1000);
+            
+            currentIndex = 0;
+            renderQuestion(0);
+        }
+
+        function updateTimerDisplay() {
+            const min = Math.floor(totalSeconds / 60).toString().padStart(2, '0');
+            const sec = (totalSeconds % 60).toString().padStart(2, '0');
+            document.getElementById('timer-display').innerText = `${min}:${sec}`;
+        }
+
+        function renderQuestion(index) {
+            const q = questions[index];
+            const userAns = answeredState[index];
+            
+            document.getElementById('current-q').innerText = index + 1;
+            document.getElementById('total-q').innerText = questions.length;
+            document.getElementById('progress-bar').style.width = ((index + 1) / questions.length * 100) + '%';
+            document.getElementById('question-text').innerText = q.text;
+            
+            const container = document.getElementById('choices-container');
+            container.innerHTML = '';
+            
+            const expBox = document.getElementById('explanation-box');
+            expBox.classList.add('hidden');
+
+            q.choices.forEach(c => {
+                const btn = document.createElement('button');
+                btn.className = 'choice-btn w-full bg-white border border-slate-200 rounded-lg p-4 text-left group relative shadow-sm hover:border-pink-400';
+                
+                const isCorrect = (q.correct === c.id);
+                if (userAns !== null) {
+                    if (isCorrect) btn.classList.add('correct');
+                    else if (c.id === userAns) btn.classList.add('wrong');
+                    else btn.classList.add('opacity-60');
+                    btn.disabled = true;
+                } else {
+                    btn.onclick = () => { answeredState[index] = c.id; renderQuestion(index); };
+                }
+
+                btn.innerHTML = `
+                    <div class="flex items-start gap-3">
+                        <div class="flex-shrink-0 w-7 h-7 rounded-full border border-slate-300 flex items-center justify-center text-sm font-bold text-slate-400 ${userAns !== null && isCorrect ? 'correct-mark' : (userAns === c.id && !isCorrect ? 'wrong-mark' : '')}">${c.id}</div>
+                        <span class="text-slate-700 text-sm mt-0.5">${c.text}</span>
+                    </div>
+                `;
+                container.appendChild(btn);
+            });
+
+            if (userAns !== null && q.explanation) {
+                expBox.classList.remove('hidden');
+                document.getElementById('explanation-content').innerHTML = q.explanation;
+            }
+
+            const nextBtn = document.getElementById('next-btn');
+            const nextText = document.getElementById('next-text');
+            const nextIcon = document.getElementById('next-icon');
+            if (index === questions.length - 1) {
+                nextText.innerText = "ส่งข้อสอบ";
+                nextIcon.style.display = 'none';
+                nextBtn.onclick = finishQuiz;
+                nextBtn.className = "px-4 py-3 rounded-lg bg-emerald-500 text-white font-bold hover:bg-emerald-600 transition-all flex items-center justify-center gap-2 shadow-md";
+            } else {
+                nextText.innerText = "ถัดไป";
+                nextIcon.style.display = 'block';
+                nextBtn.onclick = nextQuestion;
+                nextBtn.className = "px-4 py-3 rounded-lg bg-pink-600 text-white font-bold hover:bg-pink-700 transition-all flex items-center justify-center gap-2 shadow-md shadow-pink-200 font-bold";
+            }
+
+            document.getElementById('jump-select').value = index;
+            document.getElementById('content-area').scrollTop = 0;
+        }
+
+        function nextQuestion() { if (currentIndex < questions.length - 1) { currentIndex++; renderQuestion(currentIndex); } }
+        function prevQuestion() { if (currentIndex > 0) { currentIndex--; renderQuestion(currentIndex); } }
+        function jumpToQuestion(val) { if(val!=="") { currentIndex = parseInt(val); renderQuestion(currentIndex); } }
+
+        function finishQuiz() {
+            clearInterval(timerInterval);
+            document.getElementById('quiz-header').classList.add('hidden');
+            document.getElementById('question-view').classList.add('hidden');
+            document.getElementById('result-screen').classList.remove('hidden');
+            
+            let score = 0;
+            answeredState.forEach((ans, idx) => { if(ans === questions[idx].correct) score++; });
+            
+            document.getElementById('result-score').innerText = `${score} / ${questions.length}`;
+            document.getElementById('result-time').innerText = document.getElementById('timer-display').innerText;
+            document.getElementById('result-percent').innerText = `${Math.round((score/questions.length)*100)}%`;
+        }
+
+        function viewReview() {
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('quiz-header').classList.remove('hidden');
+            document.getElementById('question-view').classList.remove('hidden');
+            currentIndex = 0;
+            renderQuestion(0);
+        }
+
+        function resetQuiz() {
+            answeredState = new Array(questions.length).fill(null);
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('quiz-header').classList.add('hidden');
+            document.getElementById('start-screen').classList.remove('hidden');
+        }
+
+        // Initialize jump menu
+        const select = document.getElementById('jump-select');
+        questions.forEach((q, i) => {
+            const opt = document.createElement('option');
+            opt.value = i;
+            opt.innerText = `ข้อ ${q.id}: ${q.text.substring(0, 30)}...`;
+            select.appendChild(opt);
+        });
+
+    </script>
+</body>
+</html>
